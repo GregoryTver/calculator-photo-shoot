@@ -1,0 +1,9 @@
+# Запуск:  docker compose up -d --build   → страница на http://localhost:8092
+# Остановка: docker compose down
+services:
+  web:
+    build: .
+    container_name: calculator-photo-shoot
+    ports:
+      - "8092:80"
+    restart: unless-stopped

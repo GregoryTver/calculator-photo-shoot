@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Тёплый кадр — стоимость семейной съёмки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%239C3E2C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F5EFE8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F5EFE8;
+    --ink: #281F1A;
+    --accent: #9C3E2C;
+    --accent-dark: #7F3123;
+    --border: #DBCBBD;
+    --card: #FFFDF9;
+    --muted: #6F6055;
+    --bubble: #F3EAE0;
+    --ok: #33684B;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  [hidden] { display: none !important; }
+  ::selection { background: var(--accent); color: #FFF6EF; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 1020px; margin: 0 auto; padding: clamp(18px, 4vw, 44px) clamp(16px, 4vw, 32px) clamp(28px, 5vw, 56px); }
+
+  .hero { margin-bottom: clamp(20px, 3.5vw, 34px); }
+  .brand {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(1.85rem, 5vw, 2.9rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .lead { margin: 0; max-width: 56ch; color: var(--muted); font-size: 1.02rem; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2.5vw, 22px); }
+  @media (min-width: 880px) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 26px);
+    box-shadow: 0 1px 2px rgba(40, 31, 26, 0.05);
+  }
+  .card-title {
+    margin: 0 0 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field { margin: 0 0 18px; }
+  .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .field-head label { font-weight: 600; font-size: 1rem; }
+  .hint { color: var(--muted); font-size: 0.85rem; }
+
+  .stepper { display: flex; align-items: stretch; gap: 10px; }
+  .step-btn {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--accent);
+    font: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .step-btn:hover:not(:disabled) { background: #F7EDE2; border-color: var(--accent); }
+  .step-btn:disabled { opacity: 0.4; cursor: default; }
+  #hours {
+    width: 110px;
+    height: 52px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #hours[aria-invalid="true"] { border-color: var(--accent); background: #FBEFE9; }
+
+  .error { margin: 8px 0 0; color: var(--accent); font-size: 0.92rem; font-weight: 500; }
+
+  .switch-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .switch { position: relative; display: inline-block; flex: 0 0 auto; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .switch input:focus-visible { outline: none; }
+  .switch input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .track {
+    position: relative;
+    display: block;
+    width: 54px;
+    height: 32px;
+    border-radius: 999px;
+    background: #E7D8C8;
+    border: 1px solid var(--border);
+    transition: background 0.15s ease;
+    cursor: pointer;
+  }
+  .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(40, 31, 26, 0.25);
+    transition: transform 0.15s ease;
+  }
+  .switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
+  .switch input:checked + .track .knob { transform: translateX(22px); }
+  .switch-text { font-weight: 600; font-size: 1rem; cursor: pointer; }
+
+  .tariff-note {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    background: var(--bubble);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #FFF6EF; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+  .btn-primary:disabled { opacity: 0.45; cursor: default; }
+  .btn-ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .btn-ghost:hover { background: rgba(156, 62, 44, 0.08); }
+
+  .rows { margin: 0 0 14px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .row dt { color: var(--muted); }
+  .row dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  dd.accent { color: var(--accent); }
+
+  .total { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 0; }
+  .total-label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .total-value {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.3rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    margin: 0;
+    padding: 16px 18px;
+    background: var(--bubble);
+    border-radius: 12px;
+    color: var(--muted);
+  }
+
+  .message-card { margin-top: clamp(16px, 2.5vw, 22px); }
+  .bubble {
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    background: var(--bubble);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px 12px 12px 4px;
+    user-select: text;
+    -webkit-user-select: text;
+    font-size: 1.02rem;
+  }
+  .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .status { margin: 0; font-size: 0.92rem; min-height: 1.4em; }
+  .status.ok { color: var(--ok); }
+  .status.fail { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="brand">Тёплый кадр</p>
+    <h1>Стоимость семейной съёмки</h1>
+    <p class="lead">Предварительный расчёт по действующему тарифу: базовая стоимость, надбавка за выходной и итог — с готовым текстом для ответа клиенту.</p>
+  </header>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="form-title">
+      <h2 class="card-title" id="form-title">Параметры заказа</h2>
+      <noscript><p class="error">Для расчёта нужен включённый JavaScript.</p></noscript>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="hours">Длительность, ч</label>
+          <span class="hint" id="hours-hint">целое от 1 до 6</span>
+        </div>
+        <div class="stepper">
+          <button type="button" class="step-btn" id="minus" aria-label="Уменьшить длительность на один час">&minus;</button>
+          <input type="text" id="hours" inputmode="numeric" autocomplete="off" spellcheck="false" value="1"
+                 aria-describedby="hours-hint hours-error">
+          <button type="button" class="step-btn" id="plus" aria-label="Увеличить длительность на один час">+</button>
+        </div>
+        <p class="error" id="hours-error" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <div class="switch-row">
+          <label class="switch">
+            <input type="checkbox" id="weekend">
+            <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          </label>
+          <label for="weekend" class="switch-text">Выходной</label>
+          <span class="hint">+20% к базовой стоимости</span>
+        </div>
+      </div>
+
+      <p class="tariff-note">Тариф: первый час — 3&nbsp;000&nbsp;₽, каждый следующий — 2&nbsp;000&nbsp;₽.</p>
+
+      <button type="button" class="btn btn-ghost" id="reset">Сбросить расчёт</button>
+    </section>
+
+    <section class="card" aria-labelledby="result-title">
+      <h2 class="card-title" id="result-title">Расчёт</h2>
+      <div id="result-body" aria-live="polite">
+        <dl class="rows">
+          <div class="row">
+            <dt>Базовая стоимость</dt>
+            <dd id="base-value">3&nbsp;000&nbsp;₽</dd>
+          </div>
+          <div class="row">
+            <dt>Надбавка за выходной</dt>
+            <dd id="surcharge-value">0&nbsp;₽</dd>
+          </div>
+        </dl>
+        <p class="total">
+          <span class="total-label">Итого</span>
+          <span class="total-value" id="total-value">3&nbsp;000&nbsp;₽</span>
+        </p>
+      </div>
+      <div id="result-empty" hidden>
+        <p class="empty-state">Суммы скрыты: длительность указана некорректно. Исправьте значение поля «Длительность, ч» — и расчёт появится снова.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card message-card" id="message-card" aria-labelledby="message-title">
+    <h2 class="card-title" id="message-title">Сообщение клиенту</h2>
+    <p class="bubble" id="preview-text">Семейная съёмка на 1 час в будний день будет стоить предварительно 3&nbsp;000&nbsp;₽. Подтвердим сумму после согласования даты.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="copy">Скопировать расчёт</button>
+      <p class="status" id="copy-status" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // Тариф «Тёплого кадра»: первый час 3 000 ₽, каждый следующий 2 000 ₽, выходной +20% ко всей базе.
+  var PRICE_FIRST = 3000;
+  var PRICE_NEXT = 2000;
+  var WEEKEND_RATE = 0.2;
+  var MIN_HOURS = 1;
+  var MAX_HOURS = 6;
+
+  var input = document.getElementById('hours');
+  var weekendToggle = document.getElementById('weekend');
+  var minusBtn = document.getElementById('minus');
+  var plusBtn = document.getElementById('plus');
+  var resetBtn = document.getElementById('reset');
+  var copyBtn = document.getElementById('copy');
+
+  var baseEl = document.getElementById('base-value');
+  var surchargeEl = document.getElementById('surcharge-value');
+  var totalEl = document.getElementById('total-value');
+  var previewEl = document.getElementById('preview-text');
+  var statusEl = document.getElementById('copy-status');
+  var errorEl = document.getElementById('hours-error');
+  var resultBody = document.getElementById('result-body');
+  var emptyBody = document.getElementById('result-empty');
+  var messageCard = document.getElementById('message-card');
+
+  // Последний корректный расчёт — только он доступен для копирования.
+  var lastCalc = null;
+
+  function formatMoney(value) {
+    // Рубли с разделителями тысяч (неразрывный пробел), сумма не разрывается при переносе строки.
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+  }
+
+  function hourWord(n) {
+    var d = n % 10;
+    var dd = n % 100;
+    if (d === 1 && dd !== 11) return 'час';
+    if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return 'часа';
+    return 'часов';
+  }
+
+  function buildMessage(hours, isWeekend, total) {
+    var dayPart = isWeekend ? 'в выходной' : 'в будний день';
+    return 'Семейная съёмка на ' + hours + ' ' + hourWord(hours) + ' ' + dayPart +
+      ' будет стоить предварительно ' + formatMoney(total) +
+      '. Подтвердим сумму после согласования даты.';
+  }
+
+  // Пустое, дробное, нечисловое и выходящее за 1–6 значение — повод для ручного согласования.
+  function validate(raw) {
+    var trimmed = String(raw).trim();
+    var s = trimmed.replace(',', '.');
+    if (s === '') return { ok: false, kind: 'empty', raw: trimmed };
+    if (!/^[+-]?\d+(\.\d+)?$/.test(s)) return { ok: false, kind: 'notnum', raw: trimmed };
+    var n = Number(s);
+    if (!Number.isInteger(n)) return { ok: false, kind: 'fraction', raw: trimmed };
+    if (n < MIN_HOURS || n > MAX_HOURS) return { ok: false, kind: 'range', raw: trimmed, n: n };
+    return { ok: true, n: n };
+  }
+
+  function errorMessage(state) {
+    if (state.kind === 'empty') return 'Поле пустое. Укажи целое число часов от 1 до 6.';
+    if (state.kind === 'notnum') return '«' + state.raw + '» — это не число. Укажи целое число часов от 1 до 6.';
+    if (state.kind === 'fraction') return '«' + state.raw + '» — дробное значение. Укажи целое число часов от 1 до 6.';
+    return '«' + state.raw + '» — вне диапазона. Укажи целое число часов от 1 до 6.';
+  }
+
+  function clampHours(n) {
+    return Math.min(MAX_HOURS, Math.max(MIN_HOURS, n));
+  }
+
+  function update() {
+    var state = validate(input.value);
+    if (state.ok) {
+      var base = PRICE_FIRST + PRICE_NEXT * (state.n - 1);
+      var surcharge = weekendToggle.checked ? Math.round(base * WEEKEND_RATE) : 0;
+      var total = base + surcharge;
+      lastCalc = {
+        hours: state.n,
+        weekend: weekendToggle.checked,
+        total: total,
+        text: buildMessage(state.n, weekendToggle.checked, total)
+      };
+      baseEl.textContent = formatMoney(base);
+      surchargeEl.textContent = formatMoney(surcharge);
+      surchargeEl.classList.toggle('accent', surcharge > 0);
+      totalEl.textContent = formatMoney(total);
+      previewEl.textContent = lastCalc.text;
+      resultBody.hidden = false;
+      emptyBody.hidden = true;
+      messageCard.hidden = false;
+      errorEl.hidden = true;
+      errorEl.textContent = '';
+      input.removeAttribute('aria-invalid');
+      copyBtn.disabled = false;
+    } else {
+      // Ошибка: прежние суммы и текст ответа прячем, копирование блокируем до нового корректного расчёта.
+      lastCalc = null;
+      errorEl.textContent = errorMessage(state);
+      errorEl.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      resultBody.hidden = true;
+      emptyBody.hidden = false;
+      messageCard.hidden = true;
+      copyBtn.disabled = true;
+      statusEl.textContent = '';
+      statusEl.className = 'status';
+    }
+    updateStepButtons();
+  }
+
+  function updateStepButtons() {
+    var state = validate(input.value);
+    minusBtn.disabled = state.ok && state.n <= MIN_HOURS;
+    plusBtn.disabled = state.ok && state.n >= MAX_HOURS;
+  }
+
+  // − / + : при корректном значении шаг 1 в пределах 1–6; при ошибке — ближайшее допустимое число.
+  function stepBy(delta) {
+    var state = validate(input.value);
+    var next;
+    if (state.ok) {
+      next = clampHours(state.n + delta);
+    } else if (state.kind === 'range') {
+      next = clampHours(state.n);
+    } else {
+      next = MIN_HOURS;
+    }
+    input.value = String(next);
+    update();
+  }
+
+  function copyViaExecCommand(text) {
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-1000px';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+
+  function selectPreview() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(previewEl);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    } catch (err) { /* остаётся ручное выделение мышью */ }
+  }
+
+  minusBtn.addEventListener('click', function () { stepBy(-1); });
+  plusBtn.addEventListener('click', function () { stepBy(1); });
+  input.addEventListener('input', update);
+  weekendToggle.addEventListener('change', update);
+
+  resetBtn.addEventListener('click', function () {
+    // Начальное состояние для следующего клиента: 1 час, будни.
+    input.value = String(MIN_HOURS);
+    weekendToggle.checked = false;
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+    update();
+    input.focus();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    if (!lastCalc || copyBtn.disabled) return;
+    var text = lastCalc.text;
+    var finish = function (ok) {
+      if (ok) {
+        statusEl.textContent = 'Скопировано — вставьте текст в переписку с клиентом.';
+        statusEl.className = 'status ok';
+      } else {
+        selectPreview();
+        statusEl.textContent = 'Браузер не разрешил автокопирование. Текст сообщения выделен: нажмите Ctrl+C (на Mac — Cmd+C), чтобы скопировать вручную.';
+        statusEl.className = 'status fail';
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { finish(true); },
+        function () { finish(copyViaExecCommand(text)); }
+      );
+    } else {
+      finish(copyViaExecCommand(text));
+    }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
